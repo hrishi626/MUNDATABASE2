@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Rabbit Hole Admin Compiler</title>
+
+<style>
+
+body{
+    background:#111;
+    color:white;
+    font-family:Arial, sans-serif;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+textarea{
+    width:100%;
+    height:300px;
+    background:#222;
+    color:white;
+    border:1px solid #555;
+    border-radius:10px;
+    padding:15px;
+    font-size:16px;
+}
+
+button{
+    margin-top:15px;
+    padding:12px 20px;
+    background:#00c853;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+pre{
+    background:#222;
+    padding:15px;
+    border-radius:10px;
+    white-space:pre-wrap;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h1>Rabbit Hole Incident Compiler</h1>
+
+<p>
+Paste the formatted incident paragraph below:
+</p>
+
+
+<textarea id="input"
+placeholder="Paste incident here..."></textarea>
+
+
+<button onclick="compileIncident()">
+Compile Incident
+</button>
+
+
+<h2>Generated Incident</h2>
+
+
+<pre id="output">
+Waiting for input...
+</pre>
+
+
+</div>
+
+
+
+<script>
+
+
+let incidentID = 1;
+
+
+function compileIncident(){
+
+let text = document.getElementById("input").value;
+
+
+// DATE DETECTION
+let dateMatch = text.match(
+/(\d{1,2}\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4})/i
+);
+
+let date = dateMatch ? dateMatch[1] : "Unknown";
+
+
+// ACTOR DETECTION
+
+let possibleActors = [
+"Israel",
+"Iran",
+"United States",
+"China",
+"Russia",
+"Ukraine",
+"Saudi Arabia",
+"Turkey",
+"United Kingdom",
+"France",
+"Germany",
+"India",
+"Pakistan"
+];
+
+let actors = [];
+
+possibleActors.forEach(country=>{
+
+if(text.includes(country)){
+    actors.push(country);
+}
+
+});
+
+
+// LOCATION DETECTION
+
+let locations = [
+"Iran",
+"Israel",
+"Gaza",
+"Rafah",
+"Lebanon",
+"Syria",
+"Yemen",
+"Iraq",
+"Ukraine",
+"Russia"
+];
+
+let location = "Unknown";
+
+locations.forEach(place=>{
+
+if(text.includes(place)){
+    location = place;
+}
+
+});
+
+
+// TITLE GENERATION
+
+let title =
+text.split(".")[0]
+.replace(/^On\s+\d{1,2}\s+\w+\s+\d{4},?/i,"")
+.trim();
+
+
+// TAG GENERATION
+
+let tags = [];
+
+[
+"Airstrikes",
+"Missiles",
+"Nuclear Programme",
+"Military Conflict",
+"Civilian Casualties",
+"Sanctions",
+"Proxy Warfare"
+].forEach(tag=>{
+
+if(text.toLowerCase().includes(tag.toLowerCase())){
+    tags.push(tag);
+}
+
+});
+
+
+// CREATE INCIDENT
+
+let incident = {
+
+id: incidentID++,
+
+title:title,
+
+date:date,
+
+location:location,
+
+actors:actors,
+
+status:"Confirmed event",
+
+statusClass:"status-confirmed",
+
+tags:tags,
+
+summary:text.substring(0,300)+"...",
+
+facts:text,
+
+victims:[],
+
+legalIssues:[],
+
+sources:[],
+
+pois:[],
+
+followUp:""
+
+};
+
+
+
+document.getElementById("output").textContent =
+JSON.stringify(incident,null,4);
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
